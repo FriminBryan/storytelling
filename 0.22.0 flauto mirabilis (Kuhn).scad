@@ -5,7 +5,7 @@ outerTube = 8;
 innerTube = 6;
 minWallThickness = 0.8;
 minAirway = 2.5;
-flueWidth = 0.5;
+flueWidth = 0.35;
 
 // proportions, don't touch!
 midDiameter = (outerDiameter + innerDiameter)/2;
@@ -45,25 +45,26 @@ difference(){
 };
 
 // upper part
-translate([0, 0, outerTube + minAirway]) cylinder (outerDiameter, outerTube/2, minWallThickness * 2, false, $fn = 20);
+translate([0, 0, outerTube + minAirway]) cylinder (outerDiameter/2, outerDiameter/20 +  minWallThickness * 2, minWallThickness * 2, false, $fn = 20);
 intersection(){
-    for (i = [0 : 120 : 330])
+    for (i = [0, 120, 240])
         rotate([0, 0, i])
             hull(){
-                translate([0, innerDiameter/2, outerTube + outerDiameter + innerDiameter/2 + minWallThickness]) sphere (minWallThickness, $fn = 10);
-                translate([0, 0, outerTube + minAirway + outerDiameter]) sphere (minWallThickness * 2, $fn = 10);
+                translate([0, innerDiameter/2, outerTube + outerDiameter 
+               * 0.6 + innerDiameter/2 + minWallThickness]) sphere (minWallThickness, $fn = 10);
+                translate([0, 0, outerTube + minAirway + outerDiameter/2]) sphere (minWallThickness * 2, $fn = 10);
             };  
-    translate([0, 0, outerTube + outerDiameter]) cylinder(outerDiameter, innerDiameter/2, innerDiameter/2);        
+    translate([0, 0, outerTube + outerDiameter/2]) cylinder(outerDiameter, innerDiameter/2, innerDiameter/2);        
 };
 intersection(){
     for (i = [30 : 120 : 280])
         rotate([0, 0, i])
-    rotate([0, 270, 0])linear_extrude(height=50, center = false) 
+    rotate([0, 270, 0])linear_extrude(height=innerDiameter/2, center = false) 
         polygon(points=[
-            [outerTube + outerDiameter + innerDiameter/2, 0],
-            [outerTube + outerDiameter + innerDiameter/2 + outerDiameter/2, outerDiameter/2],
-            [outerTube + outerDiameter + innerDiameter/2 + outerDiameter/2,-outerDiameter/2]]);
+            [outerTube + outerDiameter * 0.6 + innerDiameter/2 + minWallThickness, -minWallThickness],
+    [outerTube + outerDiameter * 0.6 + innerDiameter/2 + minWallThickness, minWallThickness],
+            [outerTube + outerDiameter * 1.25  + innerDiameter/2 , outerDiameter/2],
+            [outerTube + outerDiameter * 1.25 + innerDiameter/2 ,-outerDiameter/2]]);
         rotate_extrude($fn = 50)        
-            translate([innerDiameter/2 - minWallThickness, outerTube + outerDiameter + innerDiameter/2 + minWallThickness, 0]) square([minWallThickness, innerDiameter * 0.6], false);   
+            translate([innerDiameter/2 - minWallThickness, outerTube +  outerDiameter * 0.6 + innerDiameter/2, 0]) square([minWallThickness, innerDiameter], false);   
 };    
-        
