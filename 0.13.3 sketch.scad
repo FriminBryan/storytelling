@@ -35,7 +35,7 @@ echo(str("the sounding length inside the model in mm: ", soundingLength));
 if (lengthFlue < outerTube * 2)
     echo("lengthFlue is too short");
 
-module curvedFlueLoft2(upperDiameter, lowerDiameter, loftFloor){
+module curvedFlueLoft2(upperDiameter, lowerDiameter, loftCeiling, loftFloor){
     union(){
         hull(){
         	translate([0, airSupplyY, loftFloor]) 
@@ -80,8 +80,8 @@ fluePolyhedronPoints=[
 echo(fluePolyhedronPoints=fluePolyhedronPoints);
 
 fluePolyhedronFaces = [
-    [for (i= [0 : flueSteps-1]) (2*i)],
-    [for (i= [0 : flueSteps-1]) (2*i+1)],
+    [for (i= [0 : 2 : flueSteps-1]) i],
+    [for (i= [flueSteps-1 : -2 : 0]) i],
     for (i= [1: (flueSteps*4)]) 
         concat(i % (flueSteps*4), (i+1) % (flueSteps*4), (i+2) % (flueSteps*4))
 ];
@@ -94,7 +94,7 @@ module fluePolyhedron() {polyhedron(
 // fluePolyhedron();
 
 // logic
-%difference(){
+*difference(){
     union(){
         basicShape(height); 
         outerCurvedLoft2();
@@ -112,7 +112,7 @@ difference(){
 };
 
 for (i= [0 : 4*flueSteps-1])
-    color("red") translate(fluePolyhedronPoints[i]) circle(0.5);
+    color( c = [i/(4*flueSteps-1), (4*flueSteps-1-i)/(4*flueSteps-1), 1, 1] ) translate(fluePolyhedronPoints[i]) circle(0.5);
 
 
 /* todo:
