@@ -111,6 +111,7 @@ fluePolyhedronFaces = [
     for (i= [0: 2 : (flueSteps*4)-1]) 
         concat((i+2) % (flueSteps*4), (i+1) % (flueSteps*4), i % (flueSteps*4))
 ];
+echo(fluePolyhedronFaces=fluePolyhedronFaces);
 
 module fluePolyhedron(upperDiameter, lowerDiameter, loftCeiling) {polyhedron( 
     points = fluePolyhedronPoints,
